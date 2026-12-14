@@ -1,0 +1,22 @@
+REGEXTOOL — quick run and use
+
+1. Install a C compiler and make (MinGW-w64 on Windows; GCC/Clang on Linux/macOS).
+2. Open a terminal in this folder.
+3. Build: make
+   Windows MinGW: mingw32-make
+
+Try the examples:
+  ./regextool scan examples/tokens.rules examples/sample.rt
+  ./regextool compile examples/tokens.rules examples/sample.rt
+  ./regextool dfa examples/tokens.rules
+  ./regextool emit examples/tokens.rules generated_scanner.c
+
+Windows: replace ./regextool with .\regextool.exe.
+Edit examples/tokens.rules to change token regexes. Each line is TOKEN_NAME REGEX;
+SKIP rules (spaces/comments) are recognized but hidden. Longest token wins; ties
+go to the rule listed first. Regex operators: (), |, *, +, ?, [], [a-z], [^0-9], .
+and escapes such as \n and \t.
+
+The sample language has let declarations, print, if/else blocks, numeric
+expressions, and variables. Run "compile" to output three-address code.
+See README.md for the grammar, command details, generated scanner API, and limits.
