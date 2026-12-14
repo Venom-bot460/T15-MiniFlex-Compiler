@@ -1,0 +1,7 @@
+let x = 3 + 4 * 2;
+let y = (x - 1) / 2;
+if (y != 0) {
+  print y;
+} else {
+  print 0;
+}
